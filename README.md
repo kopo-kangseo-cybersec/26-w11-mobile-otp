@@ -1,36 +1,26 @@
-# 모바일 OTP — TOTP 2단계 인증 (`26-w11-mobile-otp`)
-
-> 이 README는 실습을 완성한 뒤, 배포 직전 단계에서 직접 채워 넣습니다.
-> 실습 안내와 완성 기준은 [`guide.md`](./guide.md)를 참고하세요.
+# 모바일 OTP — TOTP 2단계 인증
 
 ## 소개
 
-<!--
-내가 기획하고 만든 모바일 OTP 웹앱이 어떤 컨셉인지 간단히 소개해 주세요.
-(예: Google Authenticator 스타일의 OTP 관리 앱, 로그인+2단계 인증 시뮬레이터, 둘을 결합한 대시보드 등)
--->
+RFC 6238 표준의 TOTP를 브라우저에서 생성하고 검증하는 모바일 대응 웹앱입니다. 새 Base32 Secret 발급, `otpauth://` QR 등록, 30초 주기의 6자리 코드와 카운트다운, 현재 코드 검증을 제공합니다.
 
 ## 나의 AI 기획·구현 과정
 
-<!--
-1. 이번 주에 어떤 AI 협업 방식을 선택했나요? (Gemini 웹에서 먼저 기획 후 Antigravity IDE 구현 / Antigravity IDE에서 Implementation Plan 기반 대화형 설계 / VS Code Copilot 병행 등)
-2. 처음부터 스스로 기획하고 설계하면서 어떤 화면과 기능을 구상했나요?
-3. 구현 중 가장 막혔던 문제(예: 스마트폰 앱과 6자리 코드 불일치, Base32 변환, 타이머 동기화 등)는 무엇이었고, 어떻게 해결했나요?
--->
+기능을 Secret 생성, TOTP 계산, QR 등록, 코드 확인 순서로 분리했습니다. Base32/HMAC 계산은 `src/utils/totp.js`에 두고 React 화면과 분리했으며, RFC 6238의 59초 SHA-1 표준 벡터를 테스트에 추가했습니다. 로컬 브라우저에서 Secret 발급, QR 표시와 현재 코드 검증을 확인했습니다.
 
 ## TOTP 원리 및 보안 점검 (사이버보안과 체크포인트)
 
-<!--
-1. 비밀 키(Secret Key)를 만들 때 Math.random() 대신 crypto.getRandomValues()를 사용해야 하는 이유는 무엇인가요?
-2. 비밀번호/OTP 생성 및 검증 연산을 외부 서버가 아닌 브라우저(Web Crypto API / crypto.subtle)에서 직접 처리하면 어떤 보안상 이점이 있나요? (개발자 도구 Network 탭 확인 결과 포함)
-3. 스마트폰 Authenticator 앱(Google/Microsoft Authenticator 등)으로 QR 코드를 스캔했을 때 PC 화면과 6자리 번호가 일치했나요?
--->
+- 20바이트 Secret은 `crypto.getRandomValues()`로 만들고 Base32로 표시합니다. 일반 `Math.random()`은 사용하지 않습니다.
+- `crypto.subtle`의 HMAC-SHA1, 64-bit Big-Endian 시간 카운터, Dynamic Truncation으로 6자리 코드를 생성합니다. 30초마다 바뀌며 외부 통신 코드는 포함하지 않습니다.
+- Secret은 화면 상태에만 두고 `localStorage`나 서버에 저장하지 않습니다. QR에는 같은 Secret이 포함되므로 데모용 Secret만 사용하세요.
+- 자동 테스트의 RFC 벡터는 통과했고, 앱 화면에서 자체 생성 코드의 검증도 성공했습니다. 실제 스마트폰 Authenticator 앱 스캔 후 번호 일치와 DevTools Network 탭의 수동 점검은 아직 하지 않았습니다.
 
 ## 실행 및 배포 링크
 
-- Netlify 배포 URL: 
-- GitHub Pages 배포 URL: 
+- Netlify 배포 URL: 미배포 — Netlify/GitHub 인증 필요
+- GitHub Pages 배포 URL: 미배포 — Fork/push 및 Pages 설정 필요
+- 빌드/정적 검사/테스트: `npm run build`, `npm run lint`, `npm run test` 통과 (테스트 3개)
 
 ## 나만의 확장 기능
 
-<!-- 기본 4가지 기준 외에 스스로 기획해 추가한 기능(예: 다중 계정 저장, 백업 복구 코드, 시간 오차 허용 등)을 적어주세요 -->
+계정 이름을 QR 라벨에 반영하며, Secret 복사와 인증 결과 피드백을 제공합니다. 브라우저를 닫으면 Secret은 유지되지 않습니다.

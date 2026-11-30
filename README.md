@@ -17,8 +17,8 @@ RFC 6238 표준의 TOTP를 브라우저에서 생성하고 검증하는 모바�
 
 ## 실행 및 배포 링크
 
-- Netlify 배포 URL: 미배포 — Netlify/GitHub 인증 필요
-- GitHub Pages 배포 URL: 미배포 — Fork/push 및 Pages 설정 필요
+- Netlify 배포 URL: 미배포 — Netlify 계정 인증 및 배포 설정 대기
+- GitHub Pages 배포 URL: https://oska0706.github.io/26-w11-mobile-otp/
 - 빌드/정적 검사/테스트: `npm run build`, `npm run lint`, `npm run test` 통과 (테스트 3개)
 
 ## 나만의 확장 기능

@@ -17,10 +17,17 @@ RFC 6238 표준의 TOTP를 브라우저에서 생성하고 검증하는 모바�
 
 ## 실행 및 배포 링크
 
-- Netlify 배포 URL: 미배포 — Netlify 계정 인증 및 배포 설정 대기
+- Netlify 배포 URL: https://26-w11-mobile-otp-sj.netlify.app/
 - GitHub Pages 배포 URL: https://oska0706.github.io/26-w11-mobile-otp/
 - 빌드/정적 검사/테스트: `npm run build`, `npm run lint`, `npm run test` 통과 (테스트 3개)
 
 ## 나만의 확장 기능
 
 계정 이름을 QR 라벨에 반영하며, Secret 복사와 인증 결과 피드백을 제공합니다. 브라우저를 닫으면 Secret은 유지되지 않습니다.
+
+## 배포 검증 기록 (2026-11-30)
+
+- Netlify와 GitHub Pages에서 실제 화면을 열어 주요 기능을 확인했습니다.
+- Netlify 기존 사이트를 GitHub 저장소의 `dev` 브랜치에 연결했습니다. 빌드 명령은 `npm run build`, 공개 폴더는 `dist`입니다.
+- 로컬 빌드, 정적 검사와 기존 자동 테스트를 다시 실행해 통과했습니다.
+- 두 배포에서 실습용 Secret과 OTP를 생성하고 현재 코드 입력 시 인증 성공을 확인했습니다. 실제 스마트폰 Authenticator 스캔은 아직 검증하지 않았습니다.
